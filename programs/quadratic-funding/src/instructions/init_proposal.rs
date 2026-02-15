@@ -32,9 +32,7 @@ pub fn init_proposal(ctx: Context<InitProposal>, metadata: String) -> Result<()>
         bump: ctx.bumps.proposal,
     });
 
-    ctx.accounts.dao_account.proposal_count = ctx.accounts.dao_account.proposal_count
-        .checked_add(1)
-        .ok_or(ProgramError::ArithmeticOverflow)?;
+    ctx.accounts.dao_account.proposal_count += 1;
 
     Ok(())
 }
